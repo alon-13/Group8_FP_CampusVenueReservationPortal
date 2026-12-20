@@ -7,11 +7,11 @@ Equipment Requests through database-backed CRUD modules with validation.
 ## Members & Roles
 | Name | Role |
 |------|------|
-| Marlone Ginhawa | Repository & version control, README |
-| (name) | Organization module |
-| (name) | Venue module |
-| (name) | EventBooking module |
-| (name) | EquipmentRequest module |
+| Nepomuceno | Project Leader; Documentation & CRUD report (Deliverable #2) |
+| Amido | User manual & screenshots (Deliverable #2) |
+| Alapag | Organization and Venue modules |
+| Concepcion | EventBooking module |
+| Marlone Ginhawa | Repository & version control, README, EquipmentRequest module |
 
 ## System Architecture
 - **Framework:** ASP.NET Core MVC (.NET 8)
