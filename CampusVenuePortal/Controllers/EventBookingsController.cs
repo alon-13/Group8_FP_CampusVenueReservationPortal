@@ -49,8 +49,8 @@ namespace CampusVenuePortal.Controllers
         // GET: EventBookings/Create
         public IActionResult Create()
         {
-            ViewData["OrganizationId"] = new SelectList(_context.Organizations, "Id", "ContactEmail");
-            ViewData["VenueId"] = new SelectList(_context.Venues, "Id", "Location");
+            ViewData["OrganizationId"] = new SelectList(_context.Organizations, "Id", "Name");
+            ViewData["VenueId"] = new SelectList(_context.Venues, "Id", "Name");
             return View();
         }
 
@@ -67,8 +67,8 @@ namespace CampusVenuePortal.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["OrganizationId"] = new SelectList(_context.Organizations, "Id", "ContactEmail", eventBooking.OrganizationId);
-            ViewData["VenueId"] = new SelectList(_context.Venues, "Id", "Location", eventBooking.VenueId);
+            ViewData["OrganizationId"] = new SelectList(_context.Organizations, "Id", "Name", eventBooking.OrganizationId);
+            ViewData["VenueId"] = new SelectList(_context.Venues, "Id", "Name", eventBooking.VenueId);
             return View(eventBooking);
         }
 
@@ -85,8 +85,8 @@ namespace CampusVenuePortal.Controllers
             {
                 return NotFound();
             }
-            ViewData["OrganizationId"] = new SelectList(_context.Organizations, "Id", "ContactEmail", eventBooking.OrganizationId);
-            ViewData["VenueId"] = new SelectList(_context.Venues, "Id", "Location", eventBooking.VenueId);
+            ViewData["OrganizationId"] = new SelectList(_context.Organizations, "Id", "Name", eventBooking.OrganizationId);
+            ViewData["VenueId"] = new SelectList(_context.Venues, "Id", "Name", eventBooking.VenueId);
             return View(eventBooking);
         }
 
@@ -122,8 +122,8 @@ namespace CampusVenuePortal.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["OrganizationId"] = new SelectList(_context.Organizations, "Id", "ContactEmail", eventBooking.OrganizationId);
-            ViewData["VenueId"] = new SelectList(_context.Venues, "Id", "Location", eventBooking.VenueId);
+            ViewData["OrganizationId"] = new SelectList(_context.Organizations, "Id", "Name", eventBooking.OrganizationId);
+            ViewData["VenueId"] = new SelectList(_context.Venues, "Id", "Name", eventBooking.VenueId);
             return View(eventBooking);
         }
 
