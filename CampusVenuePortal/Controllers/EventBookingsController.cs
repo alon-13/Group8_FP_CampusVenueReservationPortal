@@ -61,6 +61,7 @@ namespace CampusVenuePortal.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,EventName,EventDate,StartTime,EndTime,ExpectedAttendees,Status,OrganizationId,VenueId")] EventBooking eventBooking)
         {
+            await ValidateBooking(eventBooking);
             if (ModelState.IsValid)
             {
                 _context.Add(eventBooking);
@@ -102,6 +103,7 @@ namespace CampusVenuePortal.Controllers
                 return NotFound();
             }
 
+            await ValidateBooking(eventBooking);
             if (ModelState.IsValid)
             {
                 try
@@ -160,6 +162,24 @@ namespace CampusVenuePortal.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        private async Task ValidateBooking(EventBooking b)
+        {
+            if (b.EndTime <= b.StartTime)
+                ModelState.AddModelError(nameof(b.EndTime), "End time must be after start time.");
+
+            var venue = await _context.Venues.FindAsync(b.VenueId);
+            if (venue != null && b.ExpectedAttendees > venue.Capacity)
+                ModelState.AddModelError(nameof(b.ExpectedAttendees), $"Expected attendees exceed the venue capacity ({venue.Capacity}).");
+
+            var others = await _context.EventBookings
+                .Where(e => e.Id != b.Id && e.VenueId == b.VenueId)
+                .ToListAsync();
+            bool conflict = others.Any(e => e.EventDate.Date == b.EventDate.Date
+                                            && b.StartTime < e.EndTime && b.EndTime > e.StartTime);
+            if (conflict)
+                ModelState.AddModelError(string.Empty, "This venue is already booked for that date and time.");
         }
 
         private bool EventBookingExists(int id)
